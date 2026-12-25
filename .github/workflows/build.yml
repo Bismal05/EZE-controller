@@ -18,10 +18,8 @@ jobs:
           DIR=$(dirname "$(find . -name "settings.gradle.kts" | head -1)")
           echo "Project folder: $DIR"
           cd "$DIR"
+          printf '\nandroid {\n    compileOptions {\n        sourceCompatibility = JavaVersion.VERSION_17\n        targetCompatibility = JavaVersion.VERSION_17\n    }\n}\n' >> app/build.gradle.kts
           cat app/build.gradle.kts
-          sed -i 's/jvmTarget = "17"/jvmTarget = "1.8"/g' app/build.gradle.kts
-          sed -i 's/JVM_17/JVM_1_8/g' app/build.gradle.kts
-          sed -i 's/VERSION_17/VERSION_1_8/g' app/build.gradle.kts
           mkdir -p gradle/wrapper
           if [ ! -f gradle/wrapper/gradle-wrapper.jar ]; then
             curl -L -o gradle/wrapper/gradle-wrapper.jar https://github.com/gradle/gradle/raw/v8.7.0/gradle/wrapper/gradle-wrapper.jar
