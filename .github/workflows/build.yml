@@ -15,7 +15,7 @@ jobs:
         run: unzip -o "*.zip"
       - name: Build APK
         run: |
-                    DIR=$(dirname "$(find . -name "settings.gradle.kts" | head -1)")
+          DIR=$(dirname "$(find . -name "settings.gradle.kts" | head -1)")
           echo "Project folder: $DIR"
           cd "$DIR"
           mkdir -p gradle/wrapper
